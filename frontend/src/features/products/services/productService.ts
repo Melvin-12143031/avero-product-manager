@@ -2,8 +2,10 @@ import type { Product } from "../types/product";
 import type { CreateProductInput } from "../types/createProduct";
 import type { UpdateProductInput } from "../types/updateProduct";
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "";
+
 export const getProducts = async (): Promise<Product[]> => {
-  const response = await fetch("/api/products");
+  const response = await fetch(`${API_BASE_URL}/api/products`);
 
   if (!response.ok) {
     throw new Error("Failed to fetch products");
@@ -17,7 +19,7 @@ export const getProducts = async (): Promise<Product[]> => {
 export const createProduct = async (
   productData: CreateProductInput,
 ): Promise<Product> => {
-  const response = await fetch("/api/products", {
+  const response = await fetch(`${API_BASE_URL}/api/products`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -42,7 +44,7 @@ export const updateProduct = async (
   id: number,
   productData: UpdateProductInput,
 ): Promise<Product> => {
-  const response = await fetch(`/api/products/${id}`, {
+  const response = await fetch(`${API_BASE_URL}/api/products/${id}`, {
     method: "PATCH",
     headers: {
       "Content-Type": "application/json",
@@ -64,7 +66,7 @@ export const updateProduct = async (
 };
 
 export const deleteProductById = async (id: number): Promise<void> => {
-  const response = await fetch(`/api/products/${id}`, {
+  const response = await fetch(`${API_BASE_URL}/api/products/${id}`, {
     method: "DELETE",
   });
 
